@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alfie Fauzan Andriansyah | Portfolio</title>
+  <meta name="description" content="Portfolio of Alfie Fauzan Andriansyah, a student web developer. Styled after the Persona 3 Reload New Game+ screen.">
+  <meta name="theme-color" content="#0000c3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230000c3'/%3E%3Cpath d='M6 24 26 8 22 24Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/rodin-ub.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="at-title">
+
+  <!-- TITLE SCREEN (New Game+) -->
+  <section id="title" class="screen title-screen" aria-label="Title screen">
+    <video id="title-video" class="bg" src="assets/video/title.mp4" autoplay muted playsinline preload="auto"></video>
+    <div class="title-shade" aria-hidden="true"></div>
+    <div class="title-lockup">
+      <p class="title-ng">NEW GAME<span>+</span></p>
+      <h1 class="title-name"><span>ALFIE</span><span class="title-sub">FAUZAN ANDRIANSYAH</span></h1>
+      <p class="title-role">Portfolio</p>
+    </div>
+    <button id="start-btn" class="start-btn">
+      <span class="key-only">Press any key</span><span class="touch-only">Tap to start</span>
+    </button>
+    <p class="title-note">Sound on. Music starts when you enter.</p>
+  </section>
+
+  <!-- MAIN MENU -->
+  <section id="menu" class="screen menu-screen" aria-label="Main menu" inert>
+    <video id="menu-video" class="bg" src="assets/video/menu.mp4" loop muted playsinline preload="auto"></video>
+    <div class="menu-name" aria-hidden="true"><span id="menu-name"></span><i></i></div>
+    <p id="menu-hint" class="menu-hint" aria-live="polite"></p>
+    <nav class="band" id="band" aria-label="Sections">
+      <div class="band-track" id="band-track"></div>
+    </nav>
+    <div class="hud">
+      <span class="hud-item key-only"><kbd>&larr;&rarr;</kbd>Select</span>
+      <span class="hud-item key-only"><kbd>Enter</kbd>Confirm</span>
+      <span class="hud-item touch-only">Swipe the bar, tap to open</span>
+    </div>
+  </section>
+
+  <!-- SECTION PAGES (filled by main.js) -->
+  <section id="page-projects" class="page" aria-labelledby="h-projects" hidden>
+    <video class="bg" data-src="assets/video/projects.mp4" loop muted playsinline preload="none"></video>
+    <div class="page-scroll">
+      <header class="banner"><h2 id="h-projects">PROJECTS</h2></header>
+      <div class="projects">
+        <div class="cards" id="project-cards" role="listbox" aria-label="Projects"></div>
+        <article class="project-detail" id="project-detail" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-skills" class="page" aria-labelledby="h-skills" hidden>
+    <video class="bg" data-src="assets/video/skills.mp4" loop muted playsinline preload="none"></video>
+    <div class="page-scroll">
+      <header class="banner"><h2 id="h-skills">SKILLS</h2></header>
+      <div class="skill-groups" id="skill-groups"></div>
+    </div>
+  </section>
+
+  <section id="page-certificates" class="page" aria-labelledby="h-certificates" hidden>
+    <video class="bg" data-src="assets/video/certificates.mp4" loop muted playsinline preload="none"></video>
+    <div class="page-scroll">
+      <header class="banner"><h2 id="h-certificates">CERTIFICATES</h2></header>
+      <p class="compendium-count" id="cert-count"></p>
+      <ol class="compendium" id="cert-list"></ol>
+    </div>
+  </section>
+
+  <section id="page-about" class="page" aria-labelledby="h-about" hidden>
+    <video class="bg" data-src="assets/video/about.mp4" loop muted playsinline preload="none"></video>
+    <div class="page-scroll">
+      <header class="banner"><h2 id="h-about">ABOUT</h2></header>
+      <div class="about-card" id="about-card"></div>
+    </div>
+  </section>
+
+  <section id="page-contact" class="page" aria-labelledby="h-contact" hidden>
+    <video class="bg" data-src="assets/video/contact.mp4" loop muted playsinline preload="none"></video>
+    <div class="page-scroll">
+      <header class="banner"><h2 id="h-contact">CONTACT</h2></header>
+      <div class="phone">
+        <p class="phone-mark" aria-hidden="true">MAIL</p>
+        <ul class="mail-list" id="mail-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <button id="back-btn" class="back-btn" hidden><kbd class="key-only">Esc</kbd>Back</button>
+
+  <!-- MUSIC PLAYER -->
+  <div class="player" id="player" role="region" aria-label="Music player" hidden>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="track"><span id="track-title"></span></span>
+    <button id="prev-btn" class="pbtn" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="play-btn" class="pbtn" aria-label="Pause music"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/><path class="i-play" d="M7 4v16l13-8z"/></svg></button>
+    <button id="next-btn" class="pbtn" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button id="list-btn" class="pbtn" aria-label="Song list and volume" aria-expanded="false" aria-controls="playlist"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zm0 6h13v2H3zm0 6h9v2H3zm16-4.8V3h3v2h-1v10.5a2.5 2.5 0 1 1-2-2.3z"/></svg></button>
+  </div>
+  <div class="playlist" id="playlist" role="dialog" aria-label="Song list and volume" hidden>
+    <div class="vol">
+      <label for="vol">Volume</label>
+      <input type="range" id="vol" min="0" max="100" step="5">
+      <output id="vol-out" for="vol"></output>
+    </div>
+    <p class="vol-note touch-only">On phones, use the device volume buttons too.</p>
+    <ol class="songs" id="songs"></ol>
+  </div>
+  <audio id="bgm" preload="none"></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
